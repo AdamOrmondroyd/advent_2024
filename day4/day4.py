@@ -32,6 +32,6 @@ for i, letter in enumerate(w):
         continue
     if ms == {w[i-l-1], w[i+l+1]} and ms == {w[i-l+1], w[i+l-1]}:
         day4b += 1
-    if ms == {w[i-l], w[i+l]} and ms == {w[i-1], w[i+1]}:
-        day4b += 1
+    # if ms == {w[i-l], w[i+l]} and ms == {w[i-1], w[i+1]}:
+    #     day4b += 1
 print(f"day 4b: {day4b}")
