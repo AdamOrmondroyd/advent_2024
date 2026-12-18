@@ -13,7 +13,6 @@ day4a = sum(
 )
 print(f"day 4a: {day4a}")
 
-day4b = 0
 ms = set("MS")
 # only really ~two~ one! case~s~, and A needs to be away from edge
 day4b = sum(
