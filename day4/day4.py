@@ -1,29 +1,24 @@
 import sys
 
-w = ""
 with open(sys.argv[1], 'r') as f:
-    for l in f:
-        length = len(l.strip())
-        w += l.strip()
+    lines = f.read().split()
+l = len(lines[0])
+w = "".join(lines)
 
-day4a = 0
-for i, _ in enumerate(w):
-    for offset in [1, -1, length, -length, 1+length, -1+length, -length+1, -length-1]:
-        day4a += (abs(i % length - (i+3*offset) % length) <= 3
-                  and 0 <= i + 3*offset < len(w)
-                  and all(w[i+j*offset] == k for j, k in enumerate("XMAS")))
+day4a = sum(
+    abs(i % l - (i+3*offset) % l) <= 3 and 0 <= i + 3*offset < len(w)
+    and all(w[i+j*offset] == k for j, k in enumerate("XMAS"))
+    for i in range(len(w))
+    for offset in (dr*l + dc for dr in (-1, 0, 1) for dc in (-1, 0, 1))
+)
 print(f"day 4a: {day4a}")
 
 day4b = 0
 ms = set("MS")
-# for each A, check x and +, each opposite pair is {M, S}
-# only really two cases, and A needs to be away from edge
-l = length
-for i, letter in enumerate(w):
-    if (letter != 'A' or not 0 < i%length < length-1
-        or i < length or i > len(w) - length):
-        continue
-    day4b += ms == {w[i-l-1], w[i+l+1]} and ms == {w[i-l+1], w[i+l-1]}
-    # if ms == {w[i-l], w[i+l]} and ms == {w[i-1], w[i+1]}:
-    #     day4b += 1
+# only really ~two~ one! case~s~, and A needs to be away from edge
+day4b = sum(
+    letter == 'A' and 0 < i%l < l-1 and l <= i <= len(w) - l
+    and ms == {w[i-l-1], w[i+l+1]} and ms == {w[i-l+1], w[i+l-1]}
+    for i, letter in enumerate(w)
+)
 print(f"day 4b: {day4b}")
