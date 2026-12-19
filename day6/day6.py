@@ -6,18 +6,23 @@ with open(sys.argv[1], 'r') as f:
     }
 start = next(k for k, v in grid.items() if v == '^')
 
-def day6a(grid, b=None):
+def walker(grid, start, start_direction = -1j, obstacle=None):
     p = start
-    visited = set()
-    d = -1j
+    d = start_direction
     while p in grid:
-        if b is not None and (p, d) in visited: return True
-        visited.add((p, d) if b is not None else p)
-        while grid.get(p+d) == '#' or p+d==b:
+        yield p, d
+        while grid.get(p+d) == '#' or p+d==obstacle:
             d *= 1j
         p = p+d
-    return False if b is not None else visited
 
-visited = day6a(grid)
+def day6a(grid, start):
+    return {w[0] for w in walker(grid, start)}
+
+def day6b(grid, start, obstacle):
+    visited = set()
+    return any(w if w in visited else visited.add(w)
+        for w in walker(grid, start, obstacle=obstacle))
+
+visited = day6a(grid, start)
 print(f"day 6a: {len(visited)}")
-print(sum(day6a(grid, b=v) for v in visited if grid[v] != '^'))
+print(sum(day6b(grid, start, v) for v in visited if grid[v] != '^'))
