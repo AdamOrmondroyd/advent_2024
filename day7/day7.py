@@ -1,23 +1,17 @@
 import sys
 from operator import add, mul
 
-day7a = 0
-day7b = 0
+
+def solvable(left, right, operators):
+    s = [right[0]]
+    for r in right[1:]:
+        s = [fi for f in operators for si in s if (fi:=f(si, r))<=left]
+    return left in s
 
 with open(sys.argv[1], 'r') as f:
-    for line in f:
-        left, right = line.strip().split(':')
-        left = int(left)
-        right = right.split()
-        sa = {int(right[0])}
-        sb = sa
-        for r in right[1:]:
-            r = int(r)
-            sa = [fi for f in (add, mul) for si in sa if (fi:=f(si, r))<=left]
-            sb = [fi for f in (add, mul, lambda x, y: int(str(x) + str(y))) for si in sb if (fi:=f(si, r))<=left]
-        if left in sa:
-            day7a += left
-        if left in sb:
-            day7b += left
+    equations = [(l, r) for l, *r in (map(int, line.replace(':', '').split()) for line in f)]
+
+day7a = sum(l for l, r in equations if solvable(l, r, (add, mul)))
+day7b = sum(l for l, r in equations if solvable(l, r, (add, mul, lambda x, y: int(str(x) + str(y)))))
 print(f"day 7a: {day7a}")
 print(f"day 7b: {day7b}")
